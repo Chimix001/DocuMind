@@ -6,6 +6,8 @@ Instead of manually searching through lengthy documents, users can upload files,
 
 The application combines semantic search, vector databases, cross-encoder reranking, and Large Language Models (LLMs) to retrieve relevant information and generate responses grounded in uploaded documents.
 
+<img width="1536" height="1024" alt="AI Document Chat Architecture" src="https://github.com/user-attachments/assets/88a18a16-7667-4ddb-ac1a-79b22a953155" />
+
 ## Features
 
 - **Document Upload:** Upload PDF, DOCX, and TXT files.
