@@ -1,12 +1,8 @@
-# DocuMind dependencies
-#  Python 3.13
 
-# Backend and API
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
 python-multipart>=0.0.9
 
-# LangChain and integrations
 langchain-core>=1.0.0
 langchain-classic>=1.0.0
 langchain-community>=0.4.0
@@ -15,17 +11,11 @@ langchain-groq>=1.0.0
 langchain-huggingface>=1.0.0
 langchain-chroma>=1.0.0
 
-# Vector database, embeddings, and reranking
 chromadb>=1.0.0
 sentence-transformers>=3.0.0
 
-# Document loading
 pypdf>=5.0.0
 docx2txt>=0.8
 
-# Frontend and HTTP requests
-streamlit>=1.40.0
 requests>=2.32.0
-
-# Environment variables
 python-dotenv>=1.0.1
