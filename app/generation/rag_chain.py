@@ -20,7 +20,7 @@ rag_chain = (
 )
 
 
-def generate_answer(question: str, conversation_id: str):
+def generate_answer(question: str, conversation_id: str, document_ids: list[str] | None = None):
 
     # 1. Retrieve previous conversation messages
     history = conversation_memory.get_history(conversation_id)
@@ -32,7 +32,7 @@ def generate_answer(question: str, conversation_id: str):
     )
 
     # 3. Retrieve and rerank relevant document chunks
-    documents = reranker.rerank(question)
+    documents = reranker.rerank(question, document_ids or None)
 
     # 4. Combine retrieved chunks into context
     context = "\n\n".join(

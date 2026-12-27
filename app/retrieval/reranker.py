@@ -23,9 +23,23 @@ class Reranker:
             base_compressor=self.compressor,
             base_retriever=self.retrieval.retriever)
 
-    def rerank(self, question: str):
+    def rerank(self, question: str, document_ids: list[str] | None = None):
         """Retrieve and rerank document chunks based on the question."""
-        return self.compression_retriever.invoke(question)
+        if not document_ids:
+            return self.compression_retriever.invoke(question)
+
+        filtered_retriever = self.retrieval.vector_store.get_collection().as_retriever(
+            search_type="similarity",
+            search_kwargs={
+                "k": 3,
+                "filter": {"document_id": {"$in": document_ids}}
+            }
+        )
+        filtered_compression_retriever = ContextualCompressionRetriever(
+            base_compressor=self.compressor,
+            base_retriever=filtered_retriever
+        )
+        return filtered_compression_retriever.invoke(question)
 
 
 reranker = Reranker()
